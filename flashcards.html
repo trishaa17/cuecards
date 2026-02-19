@@ -25,7 +25,7 @@
     background: var(--cream);
     color: var(--ink);
     min-height: 100vh;
-    background-image: 
+    background-image:
       radial-gradient(ellipse at 10% 20%, rgba(212,137,10,0.07) 0%, transparent 50%),
       radial-gradient(ellipse at 90% 80%, rgba(184,76,30,0.05) 0%, transparent 50%);
   }
@@ -55,19 +55,18 @@
   @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
 
   /* HOME */
-  #home { padding: 60px 40px; max-width: 900px; margin: 0 auto; }
+  #home { padding: 60px 40px; max-width: 960px; margin: 0 auto; }
   .home-header { margin-bottom: 48px; }
   .home-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
   .home-header p { color: #6b5f4f; font-size: 1.05rem; }
 
-  .stacks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .stacks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 32px; }
 
   .stack-card {
     background: var(--card-bg);
     border: 1.5px solid var(--border);
     border-radius: 14px;
     padding: 24px;
-    cursor: pointer;
     transition: all 0.2s;
     position: relative;
     overflow: hidden;
@@ -81,23 +80,26 @@
   }
   .stack-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px var(--shadow); }
   .stack-card:hover::before { transform: scaleX(1); }
-  .stack-card .topic { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-  .stack-card .count { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: #8a7a66; }
-  .stack-card .actions { display: flex; gap: 8px; margin-top: 16px; }
+  .stack-card .topic { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+  .stack-card .count { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: #8a7a66; margin-bottom: 4px; }
+  .stack-card .wrong-count { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--rust); }
+  .stack-card .actions { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
   .stack-card .actions button {
-    flex: 1; padding: 8px; font-size: 0.75rem; font-family: 'DM Mono', monospace;
-    border-radius: 6px; border: 1.5px solid; cursor: pointer; transition: all 0.15s;
+    flex: 1; padding: 8px 6px; font-size: 0.72rem; font-family: 'DM Mono', monospace;
+    border-radius: 6px; border: 1.5px solid; cursor: pointer; transition: all 0.15s; white-space: nowrap;
   }
   .btn-study { background: var(--ink); color: var(--cream); border-color: var(--ink) !important; }
   .btn-study:hover { background: var(--amber); border-color: var(--amber) !important; color: var(--ink); }
+  .btn-weak { background: transparent; color: var(--rust); border-color: var(--rust) !important; }
+  .btn-weak:hover { background: var(--rust); color: white; }
+  .btn-weak:disabled { opacity: 0.35; cursor: not-allowed; }
   .btn-edit { background: transparent; color: var(--ink); border-color: var(--border) !important; }
   .btn-edit:hover { border-color: var(--ink) !important; }
-  .btn-delete { background: transparent; color: var(--rust); border-color: var(--rust) !important; padding: 8px 12px !important; flex: none !important; }
-  .btn-delete:hover { background: var(--rust); color: white; }
+  .btn-delete { background: transparent; color: #aaa; border-color: #ddd !important; padding: 8px 10px !important; flex: none !important; }
+  .btn-delete:hover { color: var(--rust); border-color: var(--rust) !important; }
 
   .empty-state { text-align: center; padding: 60px 20px; color: #8a7a66; }
   .empty-state .emoji { font-size: 3rem; margin-bottom: 12px; }
-  .empty-state p { font-size: 1rem; }
 
   .new-stack-btn {
     display: flex; align-items: center; gap: 10px;
@@ -115,7 +117,7 @@
   .back-btn {
     background: transparent; border: 1.5px solid var(--border); border-radius: 8px;
     padding: 8px 16px; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.8rem;
-    transition: all 0.15s;
+    transition: all 0.15s; white-space: nowrap;
   }
   .back-btn:hover { border-color: var(--ink); }
   .editor-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
@@ -132,16 +134,12 @@
   textarea { resize: vertical; min-height: 80px; }
 
   .cards-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
-
   .card-item {
     background: var(--card-bg); border: 1.5px solid var(--border);
-    border-radius: 12px; padding: 20px; position: relative;
-    transition: border-color 0.15s;
+    border-radius: 12px; padding: 20px; position: relative; transition: border-color 0.15s;
   }
   .card-item:hover { border-color: #c0b09a; }
-  .card-item .card-num {
-    font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #aaa; margin-bottom: 12px;
-  }
+  .card-item .card-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #aaa; margin-bottom: 12px; }
   .card-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 600px) { .card-fields { grid-template-columns: 1fr; } }
   .card-item .remove-card {
@@ -175,8 +173,15 @@
 
   /* STUDY */
   #study { padding: 40px; max-width: 700px; margin: 0 auto; }
-  .study-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .study-header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
   .study-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+  .mode-badge {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    padding: 4px 10px; border-radius: 99px; letter-spacing: 0.05em;
+  }
+  .mode-badge.all { background: rgba(26,21,16,0.08); color: var(--ink); }
+  .mode-badge.weak { background: rgba(184,76,30,0.12); color: var(--rust); }
+
   .progress-wrap { margin-bottom: 40px; }
   .progress-label { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: #8a7a66; margin-bottom: 8px; }
   .progress-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
@@ -187,7 +192,7 @@
     border: 1.5px solid var(--border);
     border-radius: 20px;
     padding: 48px 40px;
-    min-height: 260px;
+    min-height: 240px;
     display: flex; flex-direction: column;
     box-shadow: 0 8px 40px var(--shadow);
     position: relative; overflow: hidden;
@@ -221,7 +226,7 @@
   @keyframes popIn { from { opacity:0; transform: scale(0.9); } to { opacity:1; transform: scale(1); } }
   .feedback.correct { background: rgba(74,124,89,0.1); border: 1.5px solid rgba(74,124,89,0.3); }
   .feedback.wrong { background: rgba(184,76,30,0.08); border: 1.5px solid rgba(184,76,30,0.25); }
-  .feedback .fb-top { display: flex; align-items: center; gap: 10px; font-weight: 500; margin-bottom: 8px; font-size: 1.05rem; }
+  .feedback .fb-top { display: flex; align-items: center; gap: 10px; font-weight: 500; margin-bottom: 6px; font-size: 1.05rem; }
   .feedback.correct .fb-top { color: var(--sage); }
   .feedback.wrong .fb-top { color: var(--rust); }
   .feedback .correct-ans { font-family: 'DM Mono', monospace; font-size: 0.9rem; color: #6b5f4f; }
@@ -236,14 +241,52 @@
 
   /* RESULTS */
   .results-screen {
-    text-align: center; padding: 60px 40px;
     background: var(--card-bg); border: 1.5px solid var(--border);
-    border-radius: 20px; display: none;
+    border-radius: 20px; display: none; overflow: hidden;
   }
+  .results-top { text-align: center; padding: 48px 40px 32px; border-bottom: 1.5px solid var(--border); }
   .results-screen .score-big { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--amber); line-height: 1; }
-  .results-screen .score-sub { font-size: 1.1rem; color: #8a7a66; margin: 8px 0 32px; }
-  .results-screen .score-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .results-screen .score-sub { font-size: 1.1rem; color: #8a7a66; margin: 8px 0 28px; }
   .results-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* SUMMARY */
+  .summary-section { padding: 32px 40px; }
+  .summary-section h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
+  .summary-filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--border);
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; cursor: pointer;
+    background: transparent; color: #8a7a66; transition: all 0.15s;
+  }
+  .filter-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .filter-btn.wrong-filter.active { background: var(--rust); border-color: var(--rust); color: white; }
+  .filter-btn.correct-filter.active { background: var(--sage); border-color: var(--sage); color: white; }
+
+  .summary-list { display: flex; flex-direction: column; gap: 10px; }
+  .summary-row {
+    border-radius: 10px; padding: 14px 18px;
+    border: 1.5px solid;
+  }
+  .summary-row.correct { background: rgba(74,124,89,0.06); border-color: rgba(74,124,89,0.25); }
+  .summary-row.wrong { background: rgba(184,76,30,0.05); border-color: rgba(184,76,30,0.2); }
+  .summary-row .sr-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .summary-row .sr-q { font-weight: 500; font-size: 0.95rem; flex: 1; line-height: 1.4; }
+  .summary-row .sr-badge {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; padding: 3px 9px;
+    border-radius: 99px; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  }
+  .summary-row.correct .sr-badge { background: rgba(74,124,89,0.15); color: var(--sage); }
+  .summary-row.wrong .sr-badge { background: rgba(184,76,30,0.12); color: var(--rust); }
+  .summary-row .sr-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 540px) { .summary-row .sr-answers { grid-template-columns: 1fr; } }
+  .sr-ans-block { border-radius: 7px; padding: 8px 12px; }
+  .sr-ans-block.your { background: rgba(26,21,16,0.04); }
+  .sr-ans-block.correct-ans-block { background: rgba(74,124,89,0.08); }
+  .sr-ans-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #9a8a76; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+  .sr-ans-val { font-size: 0.9rem; line-height: 1.4; }
+  .sr-ans-val.match { color: var(--sage); font-weight: 500; }
+  .sr-ans-val.mismatch { color: var(--rust); }
+  .wrong-tally { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--rust); opacity: 0.75; margin-bottom: 10px; }
 
   /* TOAST */
   .toast {
@@ -251,10 +294,19 @@
     background: var(--ink); color: var(--cream);
     padding: 14px 20px; border-radius: 10px;
     font-family: 'DM Mono', monospace; font-size: 0.8rem;
-    transform: translateY(80px); opacity: 0; transition: all 0.3s;
-    z-index: 999;
+    transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 999;
   }
   .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 520px) {
+    nav { padding: 16px 20px; }
+    #home, #editor, #study { padding: 28px 18px; }
+    .home-header h1 { font-size: 2.2rem; }
+    .cuecard { padding: 32px 22px; }
+    .cuecard .question { font-size: 1.4rem; }
+    .summary-section { padding: 24px 18px; }
+    .results-top { padding: 32px 20px 24px; }
+  }
 </style>
 </head>
 <body>
@@ -266,7 +318,7 @@
 
 <!-- HOME -->
 <div id="home" class="view active">
-  <div style="padding:60px 40px; max-width:900px; margin:0 auto;">
+  <div style="padding:60px 40px; max-width:960px; margin:0 auto;">
     <div class="home-header">
       <h1>Your Flashcard<br>Studio.</h1>
       <p>Create topic stacks, add cards, and test yourself.</p>
@@ -284,16 +336,13 @@
     <button class="back-btn" onclick="showView('home')">← Back</button>
     <h2 id="editorTitle">New Stack</h2>
   </div>
-
   <div class="topic-input-wrap">
     <label>Topic / Stack Name</label>
     <input type="text" id="topicName" placeholder="e.g. Spanish Vocabulary, Biology Chapter 3…">
   </div>
-
   <label style="margin-bottom:16px;">Cards</label>
   <div class="cards-list" id="cardsList"></div>
   <button class="add-card-btn" onclick="addCardField()">+ Add card</button>
-
   <div class="editor-actions">
     <button class="btn-primary" onclick="saveStack()">Save Stack</button>
     <button class="btn-secondary" onclick="showView('home')">Cancel</button>
@@ -305,6 +354,7 @@
   <div class="study-header">
     <button class="back-btn" onclick="showView('home')">← Back</button>
     <h2 id="studyTitle">Studying</h2>
+    <span class="mode-badge" id="modeBadge">All cards</span>
   </div>
 
   <div class="progress-wrap">
@@ -337,13 +387,27 @@
     <button class="next-btn" id="nextBtn" onclick="nextCard()">Next Card →</button>
   </div>
 
+  <!-- RESULTS + SUMMARY -->
   <div class="results-screen" id="resultsScreen">
-    <div class="score-label">Final Score</div>
-    <div class="score-big" id="resultScore">0/0</div>
-    <div class="score-sub" id="resultMsg"></div>
-    <div class="results-btns">
-      <button class="btn-primary" onclick="restartStudy()">Study Again</button>
-      <button class="btn-secondary" onclick="showView('home')">Back to Stacks</button>
+    <div class="results-top">
+      <div style="font-family:'DM Mono',monospace;font-size:0.75rem;color:#aaa;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Final Score</div>
+      <div class="score-big" id="resultScore">0/0</div>
+      <div class="score-sub" id="resultMsg"></div>
+      <div class="results-btns">
+        <button class="btn-primary" onclick="restartStudy()">Study Again</button>
+        <button class="btn-secondary" id="retryWrongBtn" onclick="retryWrong()">Retry Wrong Cards</button>
+        <button class="btn-secondary" onclick="showView('home')">Back to Stacks</button>
+      </div>
+    </div>
+
+    <div class="summary-section">
+      <h3>Session Summary</h3>
+      <div class="summary-filters">
+        <button class="filter-btn active" onclick="filterSummary('all', this)">All</button>
+        <button class="filter-btn wrong-filter" onclick="filterSummary('wrong', this)">Wrong only</button>
+        <button class="filter-btn correct-filter" onclick="filterSummary('correct', this)">Correct only</button>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
     </div>
   </div>
 </div>
@@ -353,12 +417,17 @@
 <script>
   // ---- DATA ----
   let stacks = JSON.parse(localStorage.getItem('cuestacks') || '[]');
+  stacks.forEach(s => { if (!s.wrongCounts) s.wrongCounts = {}; });
+
   let editingIdx = null;
-  let studyStack = null;
-  let studyCards = [];
+  let studyStackIdx = null;
+  let studyCards = [];  // [{q, a, origIdx}]
   let studyIdx = 0;
   let studyScore = 0;
   let answered = false;
+  let isWeakMode = false;
+  let sessionLog = []; // [{q, a, userAns, correct}]
+  let summaryFilter = 'all';
 
   function save() { localStorage.setItem('cuestacks', JSON.stringify(stacks)); }
 
@@ -367,6 +436,10 @@
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
   // ---- VIEWS ----
@@ -383,20 +456,23 @@
       grid.innerHTML = `<div class="empty-state"><div class="emoji">🗂️</div><p>No stacks yet. Create your first one!</p></div>`;
       return;
     }
-    grid.innerHTML = stacks.map((s, i) => `
+    grid.innerHTML = stacks.map((s, i) => {
+      const wrongCount = Object.values(s.wrongCounts || {}).filter(v => v > 0).length;
+      const hasWrong = wrongCount > 0;
+      return `
       <div class="stack-card">
         <div class="topic">${esc(s.topic)}</div>
         <div class="count">${s.cards.length} card${s.cards.length !== 1 ? 's':''}</div>
+        ${hasWrong ? `<div class="wrong-count">⚠ ${wrongCount} card${wrongCount!==1?'s':''} often wrong</div>` : ''}
         <div class="actions">
-          <button class="actions-btn btn-study" onclick="startStudy(${i})">Study</button>
-          <button class="actions-btn btn-edit" onclick="editStack(${i})">Edit</button>
-          <button class="actions-btn btn-delete" onclick="deleteStack(${i})" title="Delete">✕</button>
+          <button class="btn-study" onclick="startStudy(${i}, false)">Study All</button>
+          <button class="btn-weak" onclick="startStudy(${i}, true)" ${!hasWrong ? 'disabled title="No wrong cards yet"':''}>Weak Cards</button>
+          <button class="btn-edit" onclick="editStack(${i})">Edit</button>
+          <button class="btn-delete" onclick="deleteStack(${i})" title="Delete">✕</button>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   }
-
-  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
   function deleteStack(i) {
     if (!confirm(`Delete "${stacks[i].topic}"?`)) return;
@@ -427,32 +503,27 @@
   let cardCount = 0;
   function addCardField(q='', a='') {
     cardCount++;
-    const id = cardCount;
     const list = document.getElementById('cardsList');
     const div = document.createElement('div');
     div.className = 'card-item';
-    div.dataset.id = id;
     div.innerHTML = `
       <div class="card-num">Card #${list.children.length + 1}</div>
       <button class="remove-card" onclick="removeCard(this)" title="Remove">✕</button>
       <div class="card-fields">
         <div>
           <label>Question</label>
-          <textarea class="q-field" placeholder="e.g. What is photosynthesis?">${q}</textarea>
+          <textarea class="q-field" placeholder="e.g. What is photosynthesis?">${esc(q)}</textarea>
         </div>
         <div>
           <label>Answer</label>
-          <textarea class="a-field" placeholder="e.g. The process plants use to convert light into energy">${a}</textarea>
+          <textarea class="a-field" placeholder="e.g. The process plants use to convert light into energy">${esc(a)}</textarea>
         </div>
       </div>`;
     list.appendChild(div);
     renumberCards();
   }
 
-  function removeCard(btn) {
-    btn.closest('.card-item').remove();
-    renumberCards();
-  }
+  function removeCard(btn) { btn.closest('.card-item').remove(); renumberCards(); }
 
   function renumberCards() {
     document.querySelectorAll('.card-item .card-num').forEach((el, i) => {
@@ -473,10 +544,11 @@
     if (!cards.length) { alert('Add at least one complete card (question + answer).'); return; }
 
     if (editingIdx !== null) {
-      stacks[editingIdx] = { topic, cards };
+      const old = stacks[editingIdx];
+      stacks[editingIdx] = { topic, cards, wrongCounts: old.wrongCounts || {} };
       toast('Stack updated!');
     } else {
-      stacks.push({ topic, cards });
+      stacks.push({ topic, cards, wrongCounts: {} });
       toast('Stack saved!');
     }
     save();
@@ -484,11 +556,30 @@
   }
 
   // ---- STUDY ----
-  function startStudy(i) {
-    studyStack = stacks[i];
-    studyCards = [...studyStack.cards].sort(() => Math.random() - 0.5);
+  function startStudy(i, weakMode) {
+    studyStackIdx = i;
+    isWeakMode = weakMode;
+    const stack = stacks[i];
+    sessionLog = [];
+
+    let pool;
+    if (weakMode) {
+      pool = stack.cards
+        .map((c, idx) => ({ ...c, origIdx: idx }))
+        .filter(c => (stack.wrongCounts[c.origIdx] || 0) > 0);
+      if (!pool.length) { toast('No wrong cards recorded yet!'); return; }
+    } else {
+      pool = stack.cards.map((c, idx) => ({ ...c, origIdx: idx }));
+    }
+
+    studyCards = pool.sort(() => Math.random() - 0.5);
     studyIdx = 0; studyScore = 0; answered = false;
-    document.getElementById('studyTitle').textContent = studyStack.topic;
+
+    document.getElementById('studyTitle').textContent = stack.topic;
+    const badge = document.getElementById('modeBadge');
+    badge.textContent = weakMode ? '⚠ Weak cards only' : 'All cards';
+    badge.className = 'mode-badge ' + (weakMode ? 'weak' : 'all');
+
     document.getElementById('resultsScreen').style.display = 'none';
     document.getElementById('quizArea').style.display = 'block';
     showView('study');
@@ -511,10 +602,9 @@
 
   function updateProgress() {
     const total = studyCards.length;
-    const curr = studyIdx + 1;
-    document.getElementById('progressText').textContent = `Card ${curr} of ${total}`;
+    document.getElementById('progressText').textContent = `Card ${studyIdx + 1} of ${total}`;
     document.getElementById('scoreText').textContent = `✓ ${studyScore}`;
-    document.getElementById('progressFill').style.width = `${((studyIdx) / total) * 100}%`;
+    document.getElementById('progressFill').style.width = `${(studyIdx / total) * 100}%`;
   }
 
   function checkAnswer() {
@@ -522,9 +612,20 @@
     const userAns = document.getElementById('answerInput').value.trim();
     if (!userAns) { document.getElementById('answerInput').focus(); return; }
     answered = true;
+
     const card = studyCards[studyIdx];
     const correct = userAns.toLowerCase() === card.a.toLowerCase();
+
+    // Persist wrong counts
+    const stack = stacks[studyStackIdx];
+    if (!stack.wrongCounts) stack.wrongCounts = {};
+    if (!correct) {
+      stack.wrongCounts[card.origIdx] = (stack.wrongCounts[card.origIdx] || 0) + 1;
+      save();
+    }
+
     if (correct) studyScore++;
+    sessionLog.push({ q: card.q, a: card.a, userAns, correct, origIdx: card.origIdx });
 
     const fb = document.getElementById('feedback');
     fb.style.display = 'block';
@@ -539,9 +640,7 @@
 
   function nextCard() {
     studyIdx++;
-    if (studyIdx >= studyCards.length) {
-      showResults(); return;
-    }
+    if (studyIdx >= studyCards.length) { showResults(); return; }
     loadCard();
   }
 
@@ -549,20 +648,89 @@
     document.getElementById('quizArea').style.display = 'none';
     const screen = document.getElementById('resultsScreen');
     screen.style.display = 'block';
+
     const pct = Math.round((studyScore / studyCards.length) * 100);
     document.getElementById('resultScore').textContent = `${studyScore}/${studyCards.length}`;
     let msg = pct === 100 ? '🎉 Perfect score! Outstanding!' :
-              pct >= 80 ? '🌟 Great job! Almost there.' :
-              pct >= 60 ? '👍 Good effort, keep studying!' :
+              pct >= 80  ? '🌟 Great job! Almost there.' :
+              pct >= 60  ? '👍 Good effort, keep studying!' :
               '📚 Keep practicing, you\'ll get there!';
     document.getElementById('resultMsg').textContent = msg;
     document.getElementById('progressFill').style.width = '100%';
-    document.getElementById('progressText').textContent = `Done!`;
+    document.getElementById('progressText').textContent = 'Done!';
     document.getElementById('scoreText').textContent = `${pct}%`;
+
+    const hasWrong = sessionLog.some(l => !l.correct);
+    document.getElementById('retryWrongBtn').style.display = hasWrong ? '' : 'none';
+
+    summaryFilter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-btn').classList.add('active');
+    renderSummary();
+  }
+
+  function filterSummary(type, btn) {
+    summaryFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const stack = stacks[studyStackIdx];
+    let rows = sessionLog;
+    if (summaryFilter === 'wrong') rows = rows.filter(r => !r.correct);
+    if (summaryFilter === 'correct') rows = rows.filter(r => r.correct);
+
+    const list = document.getElementById('summaryList');
+    if (!rows.length) {
+      list.innerHTML = `<div style="text-align:center;padding:24px;color:#8a7a66;font-family:'DM Mono',monospace;font-size:0.85rem;">No cards in this filter</div>`;
+      return;
+    }
+
+    list.innerHTML = rows.map(r => {
+      const totalWrong = stack.wrongCounts[r.origIdx] || 0;
+      return `
+      <div class="summary-row ${r.correct ? 'correct' : 'wrong'}">
+        <div class="sr-top">
+          <div class="sr-q">${esc(r.q)}</div>
+          <span class="sr-badge">${r.correct ? '✓ Correct' : '✗ Wrong'}</span>
+        </div>
+        ${totalWrong > 0 ? `<div class="wrong-tally">⚠ Wrong ${totalWrong} time${totalWrong!==1?'s':''} across all sessions</div>` : ''}
+        <div class="sr-answers">
+          <div class="sr-ans-block your">
+            <div class="sr-ans-label">Your answer</div>
+            <div class="sr-ans-val ${r.correct ? 'match' : 'mismatch'}">${esc(r.userAns) || '(blank)'}</div>
+          </div>
+          <div class="sr-ans-block correct-ans-block">
+            <div class="sr-ans-label">Correct answer</div>
+            <div class="sr-ans-val match">${esc(r.a)}</div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function retryWrong() {
+    const wrongCards = sessionLog
+      .filter(l => !l.correct)
+      .map(l => ({ q: l.q, a: l.a, origIdx: l.origIdx }));
+
+    sessionLog = [];
+    studyCards = wrongCards.sort(() => Math.random() - 0.5);
+    studyIdx = 0; studyScore = 0; answered = false;
+
+    const badge = document.getElementById('modeBadge');
+    badge.textContent = '⚠ Retry wrong cards';
+    badge.className = 'mode-badge weak';
+
+    document.getElementById('resultsScreen').style.display = 'none';
+    document.getElementById('quizArea').style.display = 'block';
+    loadCard();
   }
 
   function restartStudy() {
-    startStudy(stacks.indexOf(studyStack));
+    startStudy(studyStackIdx, isWeakMode);
   }
 
   // Init
